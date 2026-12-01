@@ -30,8 +30,8 @@ jobs:
 
       - name: Stijlcontrole
         run: |
-          black --check .
-          flake8 .
+          ruff format --check .
+          ruff check .
 
       - name: Tests draaien
         run: |
