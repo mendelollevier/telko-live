@@ -41,7 +41,7 @@ class Klant(BaseModel):
     model nooit.
     """
 
-    maanden_klant: int = Field(ge=0, le=600)
+    maandbedrag: float = Field(ge=0, le=20000)
     contract: Literal["maand", "1 jaar", "2 jaar"]
     # In euro per maand. Een bedrag in cent valt hier meteen buiten, zoals in labo 5.
     maandbedrag: float = Field(ge=0, le=200)
