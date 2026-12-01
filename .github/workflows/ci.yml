@@ -1,0 +1,35 @@
+# Labo 10: bij elke push testen en het image bouwen.
+#
+# Staat dit bestand op GitHub in .github/workflows/, dan draait het vanzelf.
+# Render wacht erop: met Auto-Deploy op "After CI Checks Pass" deployt Render
+# enkel een commit waarvoor deze workflow groen is.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Code ophalen
+        uses: actions/checkout@v7
+
+      - name: Python installeren
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Dependencies installeren
+        run: pip install -r requirements.txt
+
+      # TODO 3 (labo 10): drie stappen, elk met een `name:` en een `run:`.
+      #   - de stijlcontrole, zoals je ze lokaal draait sinds labo 5
+      #   - de tests
+      #   - het image bouwen met Dockerfile.github, zoals Render het bouwt.
+      #     Tag het met ${{ github.sha }}: de commit, zodat je weet welk image bij welke code hoort.

@@ -1,0 +1,26 @@
+# Wat NIET in de build context, en dus nooit in het image, mag.
+# Elke regel hier maakt de build sneller en het image kleiner.
+
+# Je virtuele omgeving: die bouwt de container zelf opnieuw, voor Linux
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# Git en je editor
+.git/
+.vscode/
+.idea/
+
+# Secrets. Een image is geen geheime plek.
+.env
+*.pem
+
+# Notebooks en ruwe data hoeven niet mee om te voorspellen
+*.ipynb
+notebooks/
+
+# Labo 10: het logboek hoort niet in het image
+logs/
+
+# Let op: models/ staat hier NIET. Het model moet mee.

@@ -1,0 +1,39 @@
+# Alles wat je zou willen veranderen zonder code aan te raken, staat hier.
+# Paden zijn relatief ten opzichte van de projectmap.
+
+data:
+  pad: data/telko_klanten.csv
+  id_kolom: klant_id
+
+doel: opgezegd
+
+features:
+  numeriek:
+    - maanden_klant
+    - maandbedrag
+    - data_gb
+    - klantendienst_contacten
+    - toestel_via_telko
+  categorisch:
+    - contract
+  # email_bekend staat hier bewust niet: dat was het lek uit labo 4.
+
+split:
+  test_grootte: 0.2
+  seed: 42
+
+model:
+  pad: models/model.joblib
+  soort: logreg      # of: bos
+  max_iter: 1000
+  n_bomen: 300
+  min_blad: 20
+  # Een model dat slechter doet dan dit, mag niet naar productie.
+  minimum_auc: 0.65
+
+# Labo 10: wanneer slaat de driftdetector alarm?
+monitoring:
+  # PSI boven deze waarde op één feature: alarm. 0.25 is de gangbare vuistregel.
+  drempel_psi: 0.25
+  # Onder dit aantal verzoeken zegt een verdeling niets.
+  minimum_verzoeken: 100
