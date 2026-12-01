@@ -28,8 +28,15 @@ jobs:
       - name: Dependencies installeren
         run: pip install -r requirements.txt
 
-      # TODO 3 (labo 10): drie stappen, elk met een `name:` en een `run:`.
-      #   - de stijlcontrole, zoals je ze lokaal draait sinds labo 5
-      #   - de tests
-      #   - het image bouwen met Dockerfile.github, zoals Render het bouwt.
-      #     Tag het met ${{ github.sha }}: de commit, zodat je weet welk image bij welke code hoort.
+      - name: Stijlcontrole
+        run: |
+          black --check .
+          flake8 .
+
+      - name: Tests draaien
+        run: |
+          pytest -v --tb=short --disable-warnings
+      
+      - name: Docker image bouwen
+        run: |
+          docker build -f Dockerfile.github -t myapp:${{ github.sha }} .

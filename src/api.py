@@ -69,7 +69,6 @@ def health() -> dict:
         "versie": os.environ.get("APP_VERSIE", "onbekend"),
     }
 
-
 @app.post("/predict")
 def predict(klant: Klant) -> Voorspelling:
     start = time.perf_counter()
