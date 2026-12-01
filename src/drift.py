@@ -36,9 +36,8 @@ def psi(referentie: np.ndarray, huidig: np.ndarray) -> float:
     """
     r = np.clip(referentie, EPS, None)
     h = np.clip(huidig, EPS, None)
-    # TODO 2 (labo 10): de formule hierboven, in één regel numpy.
-    #   r en h zijn arrays: (h - r) en h / r werken per klasse. np.log en np.sum bestaan.
-    return 0.0
+    PSI = np.sum((h - r) * np.log(h / r))
+    return PSI if np.isfinite(PSI) else 0.0
 
 
 def aandelen(referentie: pd.Series, huidig: pd.Series, n_klassen: int = 10):

@@ -76,6 +76,12 @@ def predict(klant: Klant) -> Voorspelling:
     df = pd.DataFrame([klant.model_dump()])
     kans = round(float(voorspel(toestand["model"], df, cfg)[0]), 4)
 
+    logboek.schrijf(
+        invoer=klant.model_dump(),
+        kans=kans,
+        latency_ms=(time.perf_counter() - start) * 1000,
+        versie=os.environ.get("APP_VERSIE", "onbekend"),
+    )
     # TODO 1 (labo 10): schrijf deze voorspelling in het logboek, met `logboek.schrijf`.
     #   invoer:     wat de klant opstuurde, als dict (zie de regel met DataFrame hierboven)
     #   kans:       het getal dat je zo meteen terugstuurt
